@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/v1/auth/
+Disallow: /api/v1/billing/
+Disallow: /api/v1/workspace/
+
+Sitemap: /sitemap.xml

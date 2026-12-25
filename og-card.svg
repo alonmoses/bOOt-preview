@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111c32"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- Subtle architectural grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+  <!-- Brand Mark + Wordmark -->
+  <g transform="translate(88, 92)">
+    <rect x="0" y="0" width="68" height="68" rx="16" fill="#ffffff"/>
+    <circle cx="24" cy="34" r="9" stroke="#0f172a" stroke-width="5.2"/>
+    <circle cx="44" cy="34" r="9" stroke="#0f172a" stroke-width="5.2"/>
+    <text x="88" y="51" fill="#ffffff" font-family="DejaVu Sans, Inter, sans-serif" font-size="48" font-weight="800" letter-spacing="-1">bOOt</text>
+    <rect x="242" y="15" width="236" height="36" rx="18" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <text x="262" y="39" fill="#38bdf8" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">OPEN SILICON HUB</text>
+  </g>
+  <!-- Headline -->
+  <text x="88" y="254" fill="#f8fafc" font-family="DejaVu Sans, Inter, sans-serif" font-size="52" font-weight="800">Hugging Face + Kaggle for</text>
+  <text x="88" y="320" fill="#38bdf8" font-family="DejaVu Sans, Inter, sans-serif" font-size="52" font-weight="800">Digital ASIC &amp; SoC Engineering</text>
+  <text x="88" y="382" fill="#94a3b8" font-family="DejaVu Sans, Inter, sans-serif" font-size="24">SystemVerilog-to-GDSII Workbench · Verified SKY130 IP · Live Waveforms · PPA Contests</text>
+  <!-- Pipeline chips -->
+  <g transform="translate(88, 444)" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700">
+    <rect x="0" y="0" width="142" height="44" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="24" y="28" fill="#e2e8f0">Verilator</text>
+    <rect x="160" y="0" width="146" height="44" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="182" y="28" fill="#e2e8f0">Icarus Sim</text>
+    <rect x="324" y="0" width="148" height="44" rx="10" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="348" y="28" fill="#e2e8f0">Yosys PPA</text>
+    <rect x="490" y="0" width="168" height="44" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="512" y="28" fill="#e2e8f0">SKY130 GDSII</text>
+  </g>
+  <!-- Oscilloscope waveform accent -->
+  <g transform="translate(800, 420)">
+    <rect x="0" y="0" width="312" height="128" rx="14" fill="#060911" stroke="#334155" stroke-width="1.5"/>
+    <text x="18" y="26" fill="#64748b" font-family="DejaVu Sans Mono, monospace" font-size="13">clk_i</text>
+    <polyline points="82,28 106,28 106,14 130,14 130,28 154,28 154,14 178,14 178,28 202,28 202,14 226,14 226,28 250,28 250,14 274,14 274,28 294,28" stroke="#38bdf8" stroke-width="2.2" fill="none"/>
+    <text x="18" y="64" fill="#64748b" font-family="DejaVu Sans Mono, monospace" font-size="13">valid</text>
+    <polyline points="82,68 130,68 130,52 226,52 226,68 294,68" stroke="#34d399" stroke-width="2.2" fill="none"/>
+    <text x="18" y="102" fill="#64748b" font-family="DejaVu Sans Mono, monospace" font-size="13">ppa_ok</text>
+    <polyline points="82,106 154,106 164,90 284,90 294,106" stroke="#818cf8" stroke-width="2.2" fill="none"/>
+  </g>
+  <text x="88" y="566" fill="#64748b" font-family="DejaVu Sans Mono, monospace" font-size="17">Apache-2.0 Open Source · Browser EDA Sandbox + Local boot CLI (BYOC)</text>
+</svg>

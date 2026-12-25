@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Terms of Service — bOOt Open Silicon Hub</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..700&family=Geist:wght@400..800&family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("boot_theme_v1");
+        var theme = (saved === "dark" || saved === "light")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3f4f6;
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --text-main: #0b1120;
+      --text-secondary: #334155;
+      --text-muted: #526071;
+      --brand: #1d4ed8;
+      --brand-soft: rgba(29, 78, 216, 0.08);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #090b10;
+      --bg-surface: #111620;
+      --bg-subtle: #161c28;
+      --border: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --brand: #60a5fa;
+      --brand-soft: rgba(96, 165, 250, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background: var(--bg-canvas);
+      line-height: 1.65;
+      margin: 0;
+      padding: 28px 20px calc(64px + env(safe-area-inset-bottom, 0px));
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px; margin-bottom: 22px;
+    }
+    .brand-lockup {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: "Geist", sans-serif;
+      font-weight: 800; font-size: 17px; color: var(--text-main);
+      text-decoration: none;
+    }
+    .brand-wordmark {
+      display: inline-flex; align-items: baseline; justify-content: center;
+      line-height: 1; white-space: nowrap;
+      background: #0a0c10; color: #ffffff;
+      padding: 0.24em 0.52em 0.26em; border-radius: 7px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      box-shadow: 0 1px 2px rgba(9, 11, 16, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    [data-theme="dark"] .brand-wordmark {
+      background: #05070b; color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .brand-wordmark .brand-oo { font-size: 1.05em; font-weight: 800; color: inherit; }
+    .brand-wordmark .brand-o1 { margin-right: -0.052em; }
+    .brand-wordmark .brand-bt { font-size: 0.72em; font-weight: 800; color: inherit; }
+    .brand-wordmark .brand-bt-b { margin-right: -0.088em; }
+    .header-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-ctrl {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 34px; padding: 0 12px; border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text-main);
+      font: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-ctrl:hover { background: var(--bg-subtle); }
+    .legal-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .legal-tab {
+      display: inline-flex; align-items: center;
+      height: 34px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface); color: var(--text-secondary);
+      font-size: 13px; font-weight: 600; text-decoration: none;
+    }
+    .legal-tab:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .legal-tab[aria-current="page"] {
+      background: var(--brand-soft); border-color: var(--brand); color: var(--brand);
+    }
+    h1, h2 { font-family: "Space Grotesk", "Geist", sans-serif; color: var(--text-main); }
+    h1 { font-size: clamp(26px, 3vw, 32px); letter-spacing: -0.03em; margin: 0 0 6px; line-height: 1.2; }
+    h2 { font-size: 18px; letter-spacing: -0.015em; margin: 30px 0 8px; scroll-margin-top: 24px; }
+    p, li { color: var(--text-secondary); }
+    main a:not(.btn-ctrl):not(.legal-tab):not(.brand-lockup) {
+      color: var(--brand); text-decoration: underline; text-underline-offset: 3px;
+    }
+    code {
+      font-family: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em; padding: 1.5px 6px; border-radius: 5px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      color: var(--text-main); overflow-wrap: anywhere;
+    }
+    .meta { color: var(--text-muted); font-size: 13px; margin: 0 0 22px; }
+    .summary-box {
+      padding: 16px 18px; border-radius: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+    .summary-box h3 {
+      font-family: "Space Grotesk", "Geist", sans-serif;
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted); margin: 0 0 8px;
+    }
+    .summary-box ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13.5px; }
+    footer {
+      margin-top: 44px; padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--text-muted);
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+    }
+    footer a { padding: 6px 0; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
+    footer a[aria-current="page"] { color: var(--brand); font-weight: 600; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .legal-nav-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(9, 11, 16, 0.46); backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
+    .legal-nav-backdrop.open {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transition: opacity 0.25s ease, visibility 0s linear 0s;
+    }
+    .legal-nav-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(272px, 84vw);
+      height: 100vh; height: 100dvh; z-index: 75;
+      background: var(--bg-surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transform: translateX(-104%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .legal-nav-drawer.open { transform: translateX(0); box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35); }
+    .legal-nav-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+    }
+    .legal-nav-scroll {
+      flex: 1 1 0%; min-height: 0; overflow-y: auto; overflow-x: hidden;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+      padding: 10px 10px 14px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .legal-nav-group { display: flex; flex-direction: column; gap: 2px; flex-shrink: 0; }
+    .legal-nav-heading {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted); padding: 2px 10px 4px;
+    }
+    .legal-nav-link {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px;
+      color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500;
+    }
+    .legal-nav-link:hover { background: var(--bg-subtle); color: var(--text-main); }
+    .legal-nav-link[aria-current="page"] {
+      background: var(--brand-soft); color: var(--brand); font-weight: 600;
+    }
+    .legal-nav-bottom {
+      padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border); flex-shrink: 0;
+    }
+    .legal-nav-bottom .btn-ctrl { width: 100%; justify-content: center; }
+    .mobile-nav-fab {
+      position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 62;
+      height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-main);
+      font: inherit; font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2); cursor: pointer;
+    }
+    .mobile-nav-fab.is-hidden { display: none !important; }
+    @media print {
+      .header-actions, .legal-tabs, .legal-nav-drawer, .legal-nav-backdrop, .mobile-nav-fab { display: none !important; }
+      body { background: #fff !important; color: #000 !important; padding: 0; }
+      p, li { color: #111 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand-lockup" href="./" id="legal-brand-link">
+        <span class="brand-wordmark"><span class="brand-bt brand-bt-b">b</span><span class="brand-oo brand-o1">O</span><span class="brand-oo brand-o2">O</span><span class="brand-bt brand-bt-t">t</span></span>
+        <span style="font-size:13px;font-weight:500;color:var(--text-muted);">Open Silicon Hub</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="btn-ctrl" id="legal-menu-btn" onclick="openLegalNav()" aria-label="Open navigation menu" aria-expanded="false">☰ Menu</button>
+        <button type="button" class="btn-ctrl" id="theme-toggle-btn" onclick="toggleLegalTheme()" aria-label="Toggle dark and light theme">☾ Dark</button>
+        <a class="btn-ctrl" id="back-to-boot-link" href="./">&larr; Back to bOOt</a>
+      </div>
+    </header>
+
+    <nav class="legal-tabs" aria-label="Legal documents">
+      <a class="legal-tab" href="./terms.html" aria-current="page">Terms of Service</a>
+      <a class="legal-tab" href="./privacy.html">Privacy Policy</a>
+      <a class="legal-tab" href="./acceptable-use.html">Acceptable Use Policy</a>
+    </nav>
+
+    <h1>Terms of Service</h1>
+    <p class="meta">Effective Date: December 21, 2026</p>
+
+    <aside class="summary-box" aria-label="Hardware Engineer Summary">
+      <h3>Hardware Engineer Summary</h3>
+      <ul>
+        <li>You retain <strong>100% IP ownership</strong> of your RTL, testbenches, CSR maps, and competition submissions.</li>
+        <li>Public repos use your chosen open-source license (default <code>Apache-2.0</code>); private repos stay strictly private.</li>
+        <li>Always perform independent foundry DRC/LVS/STA signoff before physical silicon fabrication.</li>
+      </ul>
+    </aside>
+
+    <h2 id="acceptance">1. Acceptance of Terms</h2>
+    <p>By accessing or using the bOOt Open Silicon Hub website, APIs, CLI, or cloud EDA runners ("bOOt"), you agree to these Terms of Service, our <a href="./privacy.html">Privacy Policy</a>, and our <a href="./acceptable-use.html">Acceptable Use Policy</a>.</p>
+
+    <h2 id="accounts">2. Accounts &amp; Authentication</h2>
+    <p>You may sign in using Google OAuth, GitHub OAuth, or email and password. You are responsible for maintaining the security of your credentials and Personal Access Tokens (PATs), and for all activity performed under your account.</p>
+
+    <h2 id="ownership">3. Ownership of Hardware Designs &amp; Open-Source Content</h2>
+    <p>You retain full intellectual property ownership of the RTL, testbenches, schematics, scripts, and competition submissions you create. For public repositories and public competition solutions, you grant bOOt and the community a license under the open-source license you select (defaulting to Apache-2.0) to host, display, evaluate, and fork your public submissions. Private repositories and private competition submissions are processed strictly to provide the service and evaluate contest scores.</p>
+
+    <h2 id="billing">4. Paid Plans, Compute Credits &amp; Refunds</h2>
+    <p>Paid memberships (Pro, Team, Sponsor) and compute credit top-ups are billed via our Merchant of Record (Paddle / Lemon Squeezy), which handles payment processing and applicable taxes. You may cancel recurring subscriptions at any time; access continues through the end of the current billing period. Unused compute credits do not carry cash value.</p>
+
+    <h2 id="fair-play">5. Competitions &amp; Fair Play</h2>
+    <p>Contest entries are evaluated automatically against functional verification, synthesis, and anti-cheat rules. Attempts to circumvent evaluation sandboxes, submit plagiarized RTL, or abuse compute resources may result in disqualification or account suspension.</p>
+
+    <h2 id="disclaimers">6. Disclaimers &amp; Limitation of Liability</h2>
+    <p>bOOt and its open-source EDA flows (Verilator, Icarus Verilog, Yosys, OpenROAD, SKY130) are provided "as is" without warranties of silicon manufacturability, tapeout yield, or fitness for a particular purpose. Before fabricating silicon, you are solely responsible for independent foundry DRC/LVS/STA signoff.</p>
+
+    <h2 id="contact">7. Contact</h2>
+    <p>Questions about these Terms can be sent to the bOOt maintainers via our <a href="https://github.com/alonmoses/bOOt">GitHub repository</a> or the contact address listed on the live hub domain.</p>
+
+    <footer>
+      <a href="./terms.html" aria-current="page">Terms of Service</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./acceptable-use.html">Acceptable Use Policy</a>
+    </footer>
+  </main>
+  <div id="legal-nav-backdrop" class="legal-nav-backdrop" onclick="closeLegalNav()"></div>
+  <button id="mobile-menu-btn" type="button" class="mobile-nav-fab" onclick="openLegalNav()" aria-label="Open navigation menu" aria-expanded="false">☰ <span>Menu</span></button>
+  <aside id="legal-nav-drawer" class="legal-nav-drawer" aria-label="Workspace navigation" aria-hidden="true">
+    <div class="legal-nav-head">
+      <a class="brand-lockup" href="./#/welcome"><span class="brand-wordmark"><span class="brand-bt brand-bt-b">b</span><span class="brand-oo brand-o1">O</span><span class="brand-oo brand-o2">O</span><span class="brand-bt brand-bt-t">t</span></span></a>
+    </div>
+    <nav class="legal-nav-scroll" aria-label="Primary">
+      <div class="legal-nav-group">
+        <a class="legal-nav-link" href="./#/welcome">Welcome</a>
+      </div>
+      <div class="legal-nav-group">
+        <div class="legal-nav-heading">My Workspace</div>
+        <a class="legal-nav-link" href="./#/profile">Profile</a>
+        <a class="legal-nav-link" href="./#/projects">My Projects</a>
+      </div>
+      <div class="legal-nav-group">
+        <div class="legal-nav-heading">Hardware Hub</div>
+        <a class="legal-nav-link" href="./#/workbench">Design Workbench</a>
+        <a class="legal-nav-link" href="./#/models">IP Library</a>
+      </div>
+      <div class="legal-nav-group">
+        <div class="legal-nav-heading">Community</div>
+        <a class="legal-nav-link" href="./#/contests">Competitions</a>
+        <a class="legal-nav-link" href="./#/clinics">Bug Clinics</a>
+        <a class="legal-nav-link" href="./#/shuttle">SoC Shuttle</a>
+      </div>
+      <div class="legal-nav-group">
+        <div class="legal-nav-heading">Platform</div>
+        <a class="legal-nav-link" href="./#/pricing">Pricing &amp; Plans</a>
+        <a class="legal-nav-link" href="./#/deploy">Domain Deploy</a>
+      </div>
+      <div class="legal-nav-group">
+        <div class="legal-nav-heading">Legal</div>
+        <a class="legal-nav-link" href="./terms.html" aria-current="page">Terms of Service</a>
+        <a class="legal-nav-link" href="./privacy.html">Privacy Policy</a>
+        <a class="legal-nav-link" href="./acceptable-use.html">Acceptable Use Policy</a>
+      </div>
+    </nav>
+    <div class="legal-nav-bottom">
+      <button id="btn-sidebar-hide" type="button" class="btn-ctrl" onclick="closeLegalNav()" aria-label="Close side menu">✕ Close Menu</button>
+    </div>
+  </aside>
+  <script>
+    function openLegalNav() {
+      var d = document.getElementById("legal-nav-drawer");
+      var b = document.getElementById("legal-nav-backdrop");
+      var f = document.getElementById("mobile-menu-btn");
+      var h = document.getElementById("legal-menu-btn");
+      if (d) { d.classList.add("open"); d.setAttribute("aria-hidden", "false"); }
+      if (b) b.classList.add("open");
+      if (f) { f.classList.add("is-hidden"); f.setAttribute("aria-expanded", "true"); }
+      if (h) h.setAttribute("aria-expanded", "true");
+    }
+    function closeLegalNav() {
+      var d = document.getElementById("legal-nav-drawer");
+      var b = document.getElementById("legal-nav-backdrop");
+      var f = document.getElementById("mobile-menu-btn");
+      var h = document.getElementById("legal-menu-btn");
+      if (d) { d.classList.remove("open"); d.setAttribute("aria-hidden", "true"); }
+      if (b) b.classList.remove("open");
+      if (f) { f.classList.remove("is-hidden"); f.setAttribute("aria-expanded", "false"); }
+      if (h) h.setAttribute("aria-expanded", "false");
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") closeLegalNav();
+    });
+    function syncThemeBtn() {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      var btn = document.getElementById("theme-toggle-btn");
+      if (btn) btn.textContent = cur === "dark" ? "☀ Light" : "☾ Dark";
+    }
+    function toggleLegalTheme() {
+      var cur = document.documentElement.getAttribute("data-theme") || "light";
+      var next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("boot_theme_v1", next); } catch (e) {}
+      syncThemeBtn();
+    }
+    (function () {
+      syncThemeBtn();
+      var params = new URLSearchParams(window.location.search);
+      var ret = params.get("return");
+      var back = document.getElementById("back-to-boot-link");
+      if (back && ret && /^#\//.test(ret)) back.setAttribute("href", "./" + ret);
+      else if (back && window.opener && !window.opener.closed) {
+        back.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          try { window.opener.focus(); window.close(); } catch (e) { window.location.href = "./"; }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
